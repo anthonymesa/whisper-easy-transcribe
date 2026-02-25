@@ -2,7 +2,7 @@
   description = "Nix flake environment for a sample Python project scaffolding for Machine Learning";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/release-22.11";
+    nixpkgs.url = "github:nixos/nixpkgs/release-25.05";
     flake-utils.url = "github:numtide/flake-utils";
   };
 
@@ -19,6 +19,7 @@
                pkgs.python310Packages.python
                pkgs.python310Packages.venvShellHook
                pkgs.ffmpeg
+               pkgs.nodejs
                # this is how we add native dependencies to the shell
                # e.g. grpc libstdc++.so.6
                stdenv.cc.cc.lib
