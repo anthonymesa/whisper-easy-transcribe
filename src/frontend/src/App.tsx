@@ -49,7 +49,6 @@ function App() {
                 onStop: handleRecordingStop(setFile)
         });
 
-
   return (
         <div>
                 <div>{status ? status : null}</div>

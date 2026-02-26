@@ -31,9 +31,10 @@ def index():
 def predict():
     if request.method == 'POST':
         f = request.files['file']
-        f.save(f.filename)
+        out_name = './out/' + f.filename
+        f.save(out_name)
 
-        audio = whisper.load_audio(f.filename)
+        audio = whisper.load_audio(out_name)
         result = whisper.transcribe(model, audio, language="en")
         return jsonify(result)
 
