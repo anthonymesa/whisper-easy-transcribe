@@ -8,8 +8,8 @@ from nix_python.logs import configure_logs
 print('getcwd:      ', os.getcwd())
 print('file:    ', __file__)
 
-whisper_checkpoint_path = os.path.join(os.getcwd(), "src", "nix_python", "bashkir-whisper-medium-checkpoint.pt") 
-print("file exist :", os.path.isfile(whisper_checkpoint_path))
+#whisper_checkpoint_path = os.path.join(os.getcwd(), "src", "nix_python", "bashkir-whisper-medium-checkpoint.pt") 
+#print("file exist :", os.path.isfile(whisper_checkpoint_path))
 
 import torch
 
@@ -34,7 +34,7 @@ def predict():
         f.save(f.filename)
 
         audio = whisper.load_audio(f.filename)
-        result = whisper.transcribe(model, audio, language="ba")
+        result = whisper.transcribe(model, audio, language="en")
         return jsonify(result)
 
     return jsonify({"status": "can't transcript"})
