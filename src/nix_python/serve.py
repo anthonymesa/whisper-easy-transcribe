@@ -1,31 +1,28 @@
 import whisper_timestamped as whisper
 import pkgutil
-from flask import Flask, request, jsonify, render_template
+from flask import Flask, request, jsonify, send_from_directory 
 import os
-
 from nix_python.logs import configure_logs
+import torch
 
 print('getcwd:      ', os.getcwd())
 print('file:    ', __file__)
 
-#whisper_checkpoint_path = os.path.join(os.getcwd(), "src", "nix_python", "bashkir-whisper-medium-checkpoint.pt") 
-#print("file exist :", os.path.isfile(whisper_checkpoint_path))
-
-import torch
-
 device = 'cuda' if torch.cuda.is_available() else 'cpu'
 model = whisper.load_model("openai/whisper-base", device=device)
-#model = whisper.load_model(whisper_checkpoint_path, device=device)
 
-app = Flask(__name__)
+app = Flask(
+    __name__,
+    static_folder="../frontend/dist",
+    static_url_path="/"
+)
+
 handler = configure_logs()
 app.logger.addHandler(handler)
 
-
 @app.route('/')
 def index():
-    return render_template('index.html')
-
+    return send_from_directory(app.static_folder, "index.html") 
 
 @app.route('/predict', methods=['POST'])
 def predict():
